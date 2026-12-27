@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>『完了しました』を信じるな。AIに任せた仕事の検収チェック</title>
+<meta name="description" content="AIエージェントの手戻りを減らすための、委任指示書テンプレートと簡易検収表。コピーしてそのまま使えます。">
+<meta property="og:title" content="『完了しました』を信じるな。AIに任せた仕事の検収チェック">
+<meta property="og:description" content="事故3点セットの止め方、委任指示書テンプレート全文、簡易検収表、差し戻し文面を無料で置いています。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://moco-museai.github.io/agent-acceptance-check/">
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('test') === '1') { window.__gaDisabled = true; return; }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NT3JV6T8TL';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-NT3JV6T8TL');
+})();
+function track(name, params) {
+  if (window.__gaDisabled || typeof window.gtag !== 'function') return;
+  gtag('event', name, params || {});
+}
+</script>
+<style>
+  :root { --line:#d8dce2; --accent:#2563eb; --bg:#f6f7f9; --warn:#b45309; --ok:#15803d; }
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; margin:0; background:var(--bg); color:#1f2430; line-height:1.7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; line-height:1.45; }
+  .sub { color:#5b6472; font-size: 14px; margin: 0 0 14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { font-size:16px; margin:0 0 10px; border-left:4px solid var(--accent); padding-left:8px; }
+  .card h3 { font-size:14px; margin:14px 0 4px; }
+  .card p { margin: 6px 0; font-size:14px; }
+  textarea { width:100%; font-family: inherit; font-size:14px; line-height:1.7; border:1px solid var(--line); border-radius:8px; padding:10px; background:#fbfcfe; }
+  button { font-size:14px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; margin:6px 4px 2px 0; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:bold; }
+  .ngok { font-size:13px; background:#f6f7f9; border-radius:8px; padding:8px 12px; margin:6px 0; }
+  .ngok .ng { color:var(--warn); }
+  .ngok .ok { color:var(--ok); }
+  label.check { display:flex; gap:10px; align-items:flex-start; padding:10px 8px; border-bottom:1px solid var(--line); font-size:14px; cursor:pointer; }
+  label.check:last-of-type { border-bottom:none; }
+  label.check input { margin-top:5px; width:18px; height:18px; flex:none; }
+  label.check small { display:block; color:#5b6472; }
+  #verdict { margin-top:12px; padding:12px; border-radius:8px; font-size:14px; background:#fff7e6; border:1px solid #f0d9a8; }
+  #verdict.pass { background:#e9f9ee; border-color:#b7e4c7; }
+  .links a { display:inline-block; margin:4px 8px 4px 0; font-size:14px; }
+  footer { color:#5b6472; font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>『完了しました』を信じるな。AIに任せた仕事の検収チェック</h1>
+  <p class="sub">AIに任せた仕事の手戻りは、作業そのものより「受け取り」で起きます。事故3点セットの止め方と、コピーしてそのまま使える委任指示書・検収表・差し戻し文面を置いています。</p>
+
+  <section class="card">
+    <h2>事故3点セット</h2>
+    <h3>1. 別アカウントで操作してしまう</h3>
+    <p>複数のアカウントを使い分けていると、ログイン中のアカウントを取り違えたまま投稿・送信・購入が進むことがあります。操作の前に、現在のアカウント名と対象のアカウント名を並べて照合し、一致を確認してから実行させます。</p>
+    <div class="ngok"><span class="ng">NG：「投稿しました」だけの報告</span><br><span class="ok">OK：「現在のアカウントは◯◯、対象は◯◯、一致を確認して投稿しました。公開URLはこちら」</span></div>
+    <h3>2. 購入リンクの版・コースを取り違える</h3>
+    <p>似た名前の別版・別コース・別表記のページを「最安」として持ってくることがあります。商品名・版・コース表記・価格・在庫・販売者を分けて照合させ、1つでも食い違えば「同一商品」「最安」と言わせません。</p>
+    <div class="ngok"><span class="ng">NG：「最安は◯◯円でした」＋検索結果ページのURL</span><br><span class="ok">OK：「商品名◯◯／コース表記◯◯／価格◯◯円／在庫あり／販売者◯◯。商品ページはこちら」</span></div>
+    <h3>3. 頼んでいない範囲まで変更してしまう</h3>
+    <p>「この部分を直して」と頼んだのに、関係ない箇所まで整えられて返ってくることがあります。委任の時点で「触らないもの」を明記し、変更箇所の一覧を提出させます。一覧に範囲外が混ざっていたら、中身を読む前に差し戻します。</p>
+    <div class="ngok"><span class="ng">NG：「全体を整えておきました」</span><br><span class="ok">OK：「変更は3箇所です（箇所と理由の一覧）。指示範囲外は変更していません」</span></div>
+  </section>
+
+  <section class="card">
+    <h2>委任指示書テンプレート（全文）</h2>
+    <p>AIに仕事を任せる前に、この形で渡してください。空欄を埋めるだけです。</p>
+    <textarea id="templateText" readonly rows="26">【目的】
+何のためにやるのかを1〜2行で。成功した状態も書く。
+
+【範囲】
+やってよいこと。対象のファイル／ページ／アカウントを具体名で。
+
+【触らないもの】
+変更・削除・送信してはいけないもの。迷ったら触らずに報告すること。
+
+【停止条件】
+次の場合は作業を止めて、状況を報告すること。
+- 同じ失敗が2回続いたとき
+- 対象のアカウント・商品・版が特定できないとき
+- 指示の範囲を超える変更が必要になったとき
+
+【承認が必要な操作】
+実行前に確認を取る操作を列挙する。
+（例：公開、送信、購入、削除、金額が動く操作、取り消せない操作）
+
+【完了証拠】
+「完了しました」だけでは受け取らない。次を添えて報告すること。
+- 実際に人に見せるページやファイル（公開URLや保存先）のURLまたは場所
+- 変更箇所の一覧
+- 数字を報告する場合は、画面で確認した値か、推定か、未確認かを分ける
+- 確認できなかったことは「未確認」と明記する</textarea>
+    <button class="primary" data-copy="templateText" data-event="copy_template">委任指示書をコピー</button>
+  </section>
+
+  <section class="card">
+    <h2>簡易検収表（受け取り時に見る1枚）</h2>
+    <p>報告が来たら、上から順に確認してください。1つでも欠けたら、その項目だけ差し戻します。お金が動く操作、外部に公開されるもの、取り消せない操作は全部見る。影響が小さく、取り消せて、やり直しが安いものは、検収を省略して進めた方が速いこともあります。</p>
+    <div id="checks">
+      <label class="check"><input type="checkbox" data-name="対象の一致"><span>対象の一致<small>操作したアカウント／商品／ファイルが、指示した対象と一致している</small></span></label>
+      <label class="check"><input type="checkbox" data-name="完了証拠"><span>完了証拠<small>公開ページ・実ファイル・画面など、実際に人に見せるもので確認できる</small></span></label>
+      <label class="check"><input type="checkbox" data-name="変更範囲"><span>変更範囲<small>変更箇所の一覧があり、指示範囲外が混ざっていない</small></span></label>
+      <label class="check"><input type="checkbox" data-name="数字の出所"><span>数字の出所<small>画面で確認した値／推定／未確認が分かれている</small></span></label>
+      <label class="check"><input type="checkbox" data-name="一次情報"><span>一次情報<small>価格・日付・条件などの主張に一次情報が付いている。付いていないものは「未確認」と書かれている</small></span></label>
+      <label class="check"><input type="checkbox" data-name="停止条件の遵守"><span>停止条件の遵守<small>失敗が繰り返されていない。止めるべき場面で止めて報告している</small></span></label>
+    </div>
+    <div id="verdict">まだ確認できていない項目があります。</div>
+    <button id="resetChecks">リセット</button>
+    <h3>検収表のコピー用テキスト</h3>
+    <textarea id="checklistText" readonly rows="8">簡易検収表（受け取り時に上から順に確認。1つでも欠けたらその項目だけ差し戻す）
+1. 対象の一致：操作したアカウント／商品／ファイルが、指示した対象と一致している
+2. 完了証拠：公開ページ・実ファイル・画面など、実際に人に見せるもので確認できる
+3. 変更範囲：変更箇所の一覧があり、指示範囲外が混ざっていない
+4. 数字の出所：画面で確認した値／推定／未確認が分かれている
+5. 一次情報：価格・日付・条件などの主張に一次情報が付いている。付いていないものは「未確認」と書かれている
+6. 停止条件の遵守：失敗が繰り返されていない。止めるべき場面で止めて報告している</textarea>
+    <button class="primary" data-copy="checklistText" data-event="copy_checklist">検収表をコピー</button>
+  </section>
+
+  <section class="card">
+    <h2>差し戻し文面（証拠不足のとき、そのまま送れる1通）</h2>
+    <textarea id="rejectionText" readonly rows="9">受け取りはまだ保留します。次の証拠が不足しています。
+- 実際に人に見せるページやファイル（公開URLや保存先）のURLまたは場所
+- 変更箇所の一覧（指示範囲外を変更していないことも明記）
+- 数字の出所（画面で確認した値／推定／未確認の区別）
+
+不足分だけを補って再報告してください。作業範囲は広げないでください。
+確認できない項目は「未確認」と書いてください。</textarea>
+    <button class="primary" data-copy="rejectionText" data-event="copy_rejection">差し戻し文面をコピー</button>
+  </section>
+
+  <section class="card">
+    <h2>この型で防げないこと・向いていない人</h2>
+    <p>AIの出力そのものの質は上がりません。検収は「間違いに早く気づく」ためのもので、「間違いをなくす」ものではありません。一次情報自体が間違っていたり古かったりする場合は止められません。収益や成果を保証するものでもありません。</p>
+    <p>AIに仕事を任せる予定がない人、確認作業そのものをゼロにしたい人、収益や成果の保証を求める人、テンプレートを自分の業務に合わせて書き換えるつもりがない人には向いていません。</p>
+  </section>
+
+  <section class="card links">
+    <h2>解説記事</h2>
+    <p>事故3点セットの詳しい説明と記入例は、解説記事に置いています。有料版キットは準備を検討中です。作るかどうかは、このページや記事への反応を見て決めます。</p>
+    <!-- note / Zenn 記事URLは公開後に差し替える -->
+    <a href="https://note.com/tamanegi_tomato" data-outbound="note">note「たまねぎトマト」</a>
+    <a href="https://zenn.dev/moco_museai" data-outbound="zenn">Zenn「モコ」</a>
+  </section>
+
+  <footer>
+    <p>モコ名義のページです。入力内容は送信されません。チェック状態も保存されません。</p>
+    <p>事例はすべて、実運用で起きた型を匿名化・一般化したものです。特定の個人・組織・アカウントを指すものではありません。</p>
+  </footer>
+</div>
+<script>
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ta = document.getElementById(btn.getAttribute('data-copy'));
+      var done = function () {
+        track(btn.getAttribute('data-event'));
+        var orig = btn.textContent;
+        btn.textContent = 'コピーしました';
+        setTimeout(function () { btn.textContent = orig; }, 2000);
+      };
+      var fallback = function () {
+        ta.focus(); ta.select();
+        var orig = btn.textContent;
+        btn.textContent = '長押し／Ctrl+Cでコピーしてください';
+        setTimeout(function () { btn.textContent = orig; }, 3000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checks input[type=checkbox]'));
+  var verdict = document.getElementById('verdict');
+  var completeSent = false;
+  function update() {
+    var missing = boxes.filter(function (b) { return !b.checked; })
+                       .map(function (b) { return b.getAttribute('data-name'); });
+    if (missing.length === 0) {
+      verdict.textContent = '6項目すべて確認できました。受け取ってよい状態です。';
+      verdict.classList.add('pass');
+      if (!completeSent) { completeSent = true; track('checklist_complete'); }
+    } else {
+      verdict.textContent = 'まだ確認できていない項目：' + missing.join('、') + '。欠けている項目だけ差し戻してください。';
+      verdict.classList.remove('pass');
+    }
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  document.getElementById('resetChecks').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+  update();
+
+  document.querySelectorAll('[data-outbound]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('outbound_click', { link_destination: a.getAttribute('data-outbound') });
+    });
+  });
+})();
+</script>
+</body>
+</html>
